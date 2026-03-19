@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="auth.js" defer></script>
+  <script src="quiz-management.js" defer></script>
+</head>
+<body class="dashboard-page" data-required-role="STUDENT" data-login-page="student-login.html">
+  <div class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow dark">Quiz Platform</p>
+        <h1>Student Dashboard</h1>
+      </div>
+      <nav class="dashboard-nav" aria-label="Dashboard navigation">
+        <span data-user-name style="font-size:.9rem;opacity:.8;"></span>
+        <a href="student-login.html" data-logout="student">Logout</a>
+        
+      </nav>
+    </header>
+
+    <main class="dashboard-main student-layout">
+      <aside class="student-sidebar" aria-label="Available quizzes sidebar">
+        <h2 class="sidebar-title">Available Quizzes</h2>
+        <nav class="side-nav" data-browse-side-nav>
+          <p class="quiz-loading side-nav-loading" data-side-nav-loading>Loading…</p>
+        </nav>
+      </aside>
+
+      <section class="student-content">
+        <section class="dashboard-grid student-stats-grid" aria-label="Student overview cards">
+          <article class="dash-card">
+            <h2>Attempted Quizzes</h2>
+            <span class="dash-value" data-attempted-quizzes>0</span>
+            <p>Total quiz attempts recorded for your account.</p>
+          </article>
+
+          <article class="dash-card">
+            <h2>Average Score</h2>
+            <span class="dash-value" data-average-score>0%</span>
+            <p>Average based on your submitted quiz scores.</p>
+          </article>
+        </section>
+
+        <section class="quiz-section" aria-label="Faculty modules">
+          <div class="quiz-section-header">
+            <h2>Faculty Modules</h2>
+            <span class="quiz-count-badge" data-faculty-badge>Loading...</span>
+          </div>
+          <div class="module-grid" data-faculty-modules>
+            <p class="quiz-loading" data-faculty-loading>Loading faculty modules...</p>
+          </div>
+        </section>
+
+        <section class="quiz-section" aria-label="Browse available quizzes">
+          <div class="quiz-section-header">
+            <h2>Browse Quizzes</h2>
+            <span class="quiz-count-badge" data-quiz-count></span>
+          </div>
+          <div class="quiz-browse-controls">
+            <input type="search" class="quiz-search-input" data-quiz-search
+              placeholder="Search quizzes…" aria-label="Search quizzes" />
+            <div class="quiz-filter-chips" data-quiz-filters></div>
+          </div>
+          <div class="quiz-grid" data-quiz-browse-grid>
+            <p class="quiz-loading" data-quiz-loading>Loading quizzes…</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

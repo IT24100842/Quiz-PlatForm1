@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="auth.js" defer></script>
+</head>
+<body data-login-role="STUDENT">
+  <main class="page">
+    <section class="panel panel-brand" aria-hidden="true">
+      <p class="eyebrow">Quiz Platform</p>
+      <h1>Student Portal</h1>
+      <p class="lead">Sign in to attempt quizzes, check marks, and view upcoming assessments.</p>
+      <div class="status-card">
+        <h2>Student Access</h2>
+        <p>Your dashboard shows personal progress and quiz schedules.</p>
+      </div>
+    </section>
+
+    <section class="panel panel-form">
+      <div class="form-wrap">
+        <p class="eyebrow">Student Login</p>
+        <h2>Sign in to Continue</h2>
+
+        <form class="login-form" novalidate>
+          <label for="email">Student Email</label>
+          <input type="email" id="email" name="email" placeholder="student@quizplatform.com" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+          <div class="form-row">
+            <label class="check">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="forgot-password.html?role=STUDENT" class="link">Forgot password?</a>
+          </div>
+
+          <button type="submit">Login to Student Dashboard</button>
+          <p class="switch-auth">New student? <a href="register.html" class="link">Create an account</a></p>
+          <p class="switch-auth">Need admin access? <a href="admin-login.html" class="link">Admin login</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
